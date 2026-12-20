@@ -1,6 +1,6 @@
-# ZWP-DETR Minimal Reproducibility Package
+# ZWP-DETR
 
-This repository provides the minimal, self-contained model source code, configuration files, trained EMA weights (PyTorch `.pth` and verified ONNX `.onnx`), and standalone inference/evaluation/training scripts for **ZWP-DETR** (M3: RT-DETRv4-S with Wavelet Detail Attention and PixelShuffle) and its **Baseline** (M0: RT-DETRv4-S).
+This repository provides the self-contained model source code, configuration files, trained EMA weights (PyTorch `.pth` and verified ONNX `.onnx`), and standalone inference/evaluation/training scripts for **ZWP-DETR** (M3: RT-DETRv4-S with Wavelet Directional Attention and PixelShuffle) and its **Baseline** (M0: RT-DETRv4-S).
 
 ## 1. Directory Structure
 
@@ -52,7 +52,7 @@ All archived models follow the exact same protocol recorded in `configs/zwp_detr
 | :--- | :--- |
 | Backbone | HGNetv2-B0 (`return_idx: [1, 2, 3]`, `use_lab: true`) |
 | Neck / Encoder | HybridEncoder (`hidden_dim: 256`, `in_channels: [256, 512, 1024]`) |
-| M3 Modules | 3 Wavelet Detail Attention (WDA, `wavelet_reduction: 16`) + 2 PixelShuffle upsamplers |
+| M3 Modules | 3 Wavelet Directional Attention (WDA, `wavelet_reduction: 16`) + 2 PixelShuffle upsamplers |
 | M0 Modules | Standard HybridEncoder (`use_wavelet_attention: false`, `use_pixelshuffle: false`) |
 | Decoder | DFINETransformer (3 layers, 300 queries, 100 denoising queries, `reg_max: 32`) |
 | Input Geometry | Isotropic `960 × 960` centered Letterbox, RGB `[0, 1]`, constant black padding (`fill = 0`) |
@@ -129,7 +129,7 @@ python scripts/train.py \
 
 ## 6. Data Availability
 
-The commercial orchard dataset is subject to grower collaboration agreements and is not bundled in this repository; it is available from the corresponding author upon reasonable request. Datasets organized in standard COCO format (images directory plus `instances_train.json` / `instances_val.json`) can be used directly with `scripts/train.py` and `scripts/evaluate.py`.
+The orchard image and annotation data presented in this study are not bundled in this repository and are available on request from the corresponding author due to privacy and orchard cooperation restrictions. Datasets organized in standard COCO format (images directory plus `instances_train.json` / `instances_val.json`) can be used directly with `scripts/train.py` and `scripts/evaluate.py`.
 
 ## 7. Scope Note
 
