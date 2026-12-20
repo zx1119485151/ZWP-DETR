@@ -56,7 +56,7 @@ All archived models follow the exact same protocol recorded in `configs/zwp_detr
 | M0 Modules | Standard HybridEncoder (`use_wavelet_attention: false`, `use_pixelshuffle: false`) |
 | Decoder | DFINETransformer (3 layers, 300 queries, 100 denoising queries, `reg_max: 32`) |
 | Input Geometry | Isotropic `960 × 960` centered Letterbox, RGB `[0, 1]`, constant black padding (`fill = 0`) |
-| Training Budget | 200 epochs, `seed = 42`, AMP enabled (`GradScaler`) |
+| Training Budget | 200 epochs, three random seeds (`42, 43, 44`; released weights from `seed = 42`), AMP enabled (`GradScaler`) |
 | Batch Size | Train `4`, Validation `8` |
 | Optimizer | AdamW (backbone LR `1e-4`, encoder/decoder LR `2e-4`, weight decay `1e-4`, zero weight decay on norm/bn/bias) |
 | LR Schedule | FlatCosine (`warmup_iter: 200`, `flat_epoch: 29`, `no_aug_epoch: 8`, `lr_gamma: 0.5`) |
@@ -66,6 +66,8 @@ All archived models follow the exact same protocol recorded in `configs/zwp_detr
 | Postprocessing | Inverse-letterbox mapping back to original image XYXY pixel coordinates (`LetterboxPostProcessor`) |
 
 ## 4. Trained Weights
+
+The checkpoints below are the validation-best EMA weights from the canonical `seed = 42` run (pass `--seed 42 / 43 / 44` to `scripts/train.py` to reproduce all three seeds):
 
 | File | Model | Selected Epoch (0-based) | Format |
 | :--- | :--- | :---: | :--- |
