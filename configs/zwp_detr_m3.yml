@@ -9,8 +9,8 @@ train_dataloader:
   type: DataLoader
   dataset:
     type: CocoDetection
-    img_folder: /path/to/dataset/images/train
-    ann_file: /path/to/dataset/annotations/instances_train.json
+    img_folder: ''
+    ann_file: ''
     return_masks: false
     transforms:
       type: Compose
@@ -80,8 +80,8 @@ val_dataloader:
   type: DataLoader
   dataset:
     type: CocoDetection
-    img_folder: /path/to/dataset/images/val
-    ann_file: /path/to/dataset/annotations/instances_val.json
+    img_folder: ''
+    ann_file: ''
     return_masks: false
     transforms:
       type: Compose
@@ -154,8 +154,8 @@ warmup_iter: 200
 flat_epoch: 29
 no_aug_epoch: 8
 HGNetv2:
-  pretrained: false
-  local_model_dir: ./pretrain/hgnetv2/
+  pretrained: true
+  local_model_dir: ''
   name: B0
   return_idx:
   - 1
